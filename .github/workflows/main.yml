@@ -156,7 +156,7 @@ jobs:
           fi
 
           run_name=`echo $run_name | tr ' ' '-'`
-          echo "run_name=$run_name" >> $GITHUB_OUTPUT
+          echo "run_name=$(echo "$run_name" | tr '/' '+')" >> $GITHUB_OUTPUT
 
           echo "::endgroup::"
 
@@ -370,6 +370,6 @@ jobs:
       - name: upload
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ replace(steps.main.outputs.run_name, '/', '-') }}
+          name: ${{ steps.main.outputs.run_name }}
           path: ${{ steps.main.outputs.artifact_dir }}
 
