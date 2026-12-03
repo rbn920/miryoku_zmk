@@ -1,0 +1,11 @@
+- yaml
+name: 'Build Chocofi QWERTY'
+on: workflow_dispatch
+jobs:
+  build:
+    uses: manna-harbour/miryoku_zmk/.github/workflows/main.yml@master
+    secrets: inherit
+    with:
+      board: '["nice_nano_v2"]'
+      shield: '["corne_left","corne_right"]'
+      alphas: '["qwerty"]'
