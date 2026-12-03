@@ -2,7 +2,7 @@ name: 'Build Chocofi QWERTY'
 on: workflow_dispatch
 jobs:
   build:
-    uses: manna-harbour/miryoku_zmk/.github/workflows/main.yml@master
+    uses: ./.github/workflows/main.yml
     secrets: inherit
     with:
       board: '["nice_nano@2.0.0/nrf52840/zmk"]'
